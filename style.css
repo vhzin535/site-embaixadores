@@ -1,0 +1,610 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+* {
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --azul-marinho: #0A1F44;
+    --dourado: #E1B138;
+    --dourado-vibrante: #FFD700;
+    --branco: #ffffff;
+    --fundo: #f4f6f9;
+    
+    --verde-mensageiras: #28a745;
+    --branco: #ffffff;
+    --fundo: #f4f6f9;
+}
+
+body {
+    background-color: var(--fundo);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 10px 5%; 
+    background: var(--branco);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    position: sticky; 
+    top: 0; 
+    z-index: 1000;
+}
+
+.logo-container { display: flex; align-items: center; gap: 15px; }
+.logo-img { height: 50px; }
+.logo-text { font-weight: 800; color: var(--azul-marinho); font-size: 20px; display: flex; flex-direction: column; }
+.logo-text .subtext { font-size: 11px; font-weight: 400; color: #666666; margin-top: -3px; }
+
+/* --- BANNER ESTILO CIEE (NOVO) --- */
+.hero-ciee {
+    background: linear-gradient(135deg, var(--dourado-vibrante) 0%, #F2C200 100%);
+    padding: 60px 5%;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-size: 3.2rem;
+    color: var(--azul-marinho);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero-text p { font-size: 1.2rem; margin-bottom: 30px; color: #333; }
+
+/* --- ESTILO PADRÃO DOS BOTÕES --- */
+.btn-cta {
+    display: inline-block;
+    padding: 16px 35px;
+    border-radius: 50px; /* Mantém o padrão arredondado do CIEE */
+    font-weight: bold;
+    font-size: 16px;
+    text-decoration: none;
+    transition: 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+/* Efeito de subir ao passar o mouse */
+.btn-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* CORES DOS BOTÕES */
+.azul { 
+    background-color: #0A1F44; /* Azul Marinho */
+    color: white; 
+}
+
+.verde { 
+    background-color: #28a745; /* Verde das Mensageiras */
+    color: white; 
+}
+
+.verde:hover {
+    background-color: #218838; /* Escurece um pouco no hover */
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: 20px 20px 0px var(--azul-marinho);
+}
+
+/* --- CONTAINER E GRID DE FOTOS (GALERIA) --- */
+
+.container { 
+    max-width: 1200px; 
+    margin: 40px auto; /* Aumentei a margem superior/inferior */
+    padding: 0 30px;   /* Aumentei o respiro nas laterais para não colar no canto */
+}
+
+.secao-titulo { 
+    margin-bottom: 30px; 
+    color: var(--azul-marinho); 
+    font-weight: 800; 
+    text-align: center; 
+}
+
+.grid-arquivos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px; /* Espaço maior entre as fotos */
+}
+
+.card {
+    background: var(--branco); 
+    border-radius: 20px; /* Aumentei a curva para combinar com os flashcards */
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06); 
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Efeito de levante ao passar o mouse */
+}
+
+.card img, .card video { 
+    width: 100%; 
+    height: 220px; 
+    object-fit: cover; 
+    border-radius: 20px 20px 0 0; /* Curva apenas no topo da foto dentro do card */
+}
+
+.card-info { padding: 20px; }
+.btn-group { display: flex; gap: 8px; }
+
+.btn-baixar {
+    flex: 2; background: var(--azul-marinho); color: white;
+    text-align: center; padding: 10px; border-radius: 6px;
+    font-size: 12px; font-weight: bold; border: none; cursor: pointer;
+}
+
+.btn-excluir {
+    flex: 1; background: #fff1f1; color: #ff4d4d;
+    border: none; padding: 10px; border-radius: 6px;
+    cursor: pointer; font-weight: bold; font-size: 11px;
+}
+
+/* --- MODAIS E LOGIN --- */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.95); /* Fundo um pouco mais escuro */
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 40px; /* Garante que a foto nunca encoste nos cantos da tela */
+}
+
+.modal img, .modal video {
+    max-width: 90%; 
+    max-height: 85vh; 
+    border-radius: 20px; /* CURVA NA FOTO AMPLIADA */
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    object-fit: contain;
+}
+
+.modal-login-caixa {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    border-top: 5px solid var(--dourado);
+}
+
+/* --- RESPONSIVIDADE CELULAR --- */
+@media (max-width: 850px) {
+    .hero-content { grid-template-columns: 1fr; text-align: center; }
+    .hero-image { order: -1; }
+    .hero-text h1 { font-size: 2.2rem; }
+    .navbar { flex-direction: column; gap: 10px; }
+}
+
+.footer-discreto {
+    margin-top: 80px;
+    padding: 40px 20px;
+    background-color: #f0f2f5;
+    text-align: center;
+    border-top: 1px solid #ddd;
+}
+
+.footer-discreto p {
+    font-size: 12px;
+    color: #888;
+}
+
+/* O "Pulo do Gato": Link quase invisível */
+.link-admin {
+    font-size: 10px;
+    color: #ccc; /* Cor bem clarinha pra sumir no fundo */
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.link-admin:hover {
+    color: var(--azul-marinho); /* Só aparece bem quando passa o mouse */
+    text-decoration: underline;
+}
+
+/* Ajuste do Input de Senha no Modal */
+#senhaInput {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* --- SEÇÃO HISTÓRIA --- */
+.historia {
+    padding: 80px 5%;
+    background-color: var(--branco);
+}
+
+.container-historia {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.historia-imagem {
+    position: relative;
+}
+
+.historia-imagem img {
+    width: 100%;
+    border-radius: 20px; /* Padronizei as curvas aqui também */
+    filter: sepia(10%); 
+    box-shadow: 15px 15px 0px var(--azul-marinho);
+}
+
+.historia-imagem .legenda {
+    display: block;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #888;
+    font-style: italic;
+}
+
+.historia-texto .tag {
+    color: var(--dourado-vibrante);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.historia-texto h2 {
+    font-size: 2.5rem;
+    color: var(--azul-marinho);
+    margin: 15px 0;
+}
+
+.historia-texto p {
+    margin-bottom: 20px;
+    color: #555;
+    font-size: 1.1rem;
+}
+
+.stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.stat-item strong {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--azul-marinho);
+}
+
+.stat-item span {
+    font-size: 14px;
+    color: #888;
+}
+
+
+
+
+@media (max-width: 600px) {
+    .container { padding: 0 15px; }
+    .grid-arquivos { gap: 15px; }
+    .modal { padding: 10px; } /* No celular o respiro é menor pra aproveitar a tela */
+}
+
+html {
+    scroll-behavior: smooth; /* Faz o site deslizar suavemente, sem dar soco */
+    scroll-padding-top: 100px; /* Cria um espaço para o título não ficar grudado no topo */
+}
+
+/* --- ESTILO DOS FLASHCARDS --- */
+/* --- ESTILO DOS FLASHCARDS (FADE SUAVE) --- */
+.grid-flashcards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.flashcard {
+    position: relative;
+    width: 100%;
+    height: 280px; /* Aumentei um pouco para o texto caber bem */
+    cursor: pointer;
+    background-color: var(--branco);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    overflow: hidden; /* Garante que nada saia dos cantos arredondados */
+    transition: 0.3s ease; /* Transição suave para o card inteiro */
+}
+
+/* Efeito sutil ao passar o mouse por cima do card inteiro */
+.flashcard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+
+.flashcard-front, .flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    transition: opacity 0.4s ease; /* A mágica do fade está aqui */
+}
+
+/* --- ESTILO DA FRENTE --- */
+.flashcard-front {
+    opacity: 1; /* Começa visível */
+    background-color: var(--branco);
+    color: var(--azul-marinho);
+    z-index: 2; /* Fica por cima */
+}
+
+.flashcard-front h3 { margin-top: 15px; font-weight: 800; }
+.flashcard-front p { font-size: 14px; color: #888; font-style: italic; }
+
+/* --- ESTILO DO VERSO --- */
+.flashcard-back {
+    opacity: 0; /* Começa invisível */
+    background-color: var(--azul-marinho);
+    color: var(--branco);
+    z-index: 1; /* Fica por baixo */
+}
+
+.flashcard-back h3 { color: var(--dourado); margin-bottom: 10px; }
+.flashcard-back p { font-size: 15px; line-height: 1.5; opacity: 0.9; }
+
+/* --- LÓGICA DO FADE NO HOVER --- */
+.flashcard:hover .flashcard-front {
+    opacity: 0; /* Frente some suavemente */
+}
+
+.flashcard:hover .flashcard-back {
+    opacity: 1; /* Verso aparece suavemente */
+}
+
+
+
+/*HISTORIA MENSAGEIRA*/
+
+.historia-mensageiras {
+    padding: 60px 5% 20px 5%; /* Aumentei de 80px para 100px o respiro no topo e fundo */
+    background-color: var(--branco);
+    margin-bottom: 40px;
+}
+
+.container-historiao {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 60px; /* Adiciona um espaço extra no fim de cada container de texto */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.historiao-imagem {
+    position: relative;
+}
+
+.historiao-imagem img {
+    width: 100%;
+    border-radius: 20px; /* Padronizei as curvas aqui também */
+    filter: sepia(10%); 
+    box-shadow: 15px 15px 0px var(--verde-mensageiras);
+}
+
+.historiao-imagem .legenda {
+    display: block;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #888;
+    font-style: italic;
+}
+
+.historiao-texto .tag {
+    color: var(--verde-mensageiras);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.historiao-texto h2 {
+    font-size: 2.5rem;
+    color: var(--verde-mensageiras);
+    margin: 15px 0;
+}
+
+.historiao-texto p {
+    margin-bottom: 20px;
+    color: #555;
+    font-size: 1.1rem;
+}
+
+.container-historiao {
+    direction: rtl; /* Inverte a ordem dos itens no grid */
+}
+
+.historiao-texto {
+    direction: ltr; /* Faz o texto voltar a ler da esquerda para a direita */
+}
+
+
+
+
+
+
+/* --- SEÇÃO DE CONTATO --- */
+.secao-contato {
+    padding: 40px 5% 80px 5%; /* Reduzi o topo para 40px */
+    background-color: #f4f6f9;
+    text-align: center;
+}
+
+.container-contato {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.secao-contato h2 {
+    color: var(--azul-marinho);
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.secao-contato p {
+    color: #555;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+/* Botão Estilo WhatsApp */
+.btn-whatsapp {
+    display: inline-block;
+    background-color: #25d366; /* Verde oficial do WhatsApp */
+    color: white;
+    padding: 18px 40px;
+    border-radius: 50px; /* Curva padrão que você definiu */
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.btn-whatsapp:hover {
+    transform: translateY(-5px); /* Efeito de levante */
+    background-color: #128c7e;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+}
+
+
+
+
+/* --- ESTILO DOS CONSELHEIROS --- */
+/* --- ESTILO DOS CONSELHEIROS (AJUSTADO) --- */
+/* --- SEÇÃO CONSELHEIROS --- */
+
+
+.aviso-heic {
+    background: #f8f9fa;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px dashed #ccc;
+    color: #666;
+    text-align: center;
+    padding: 10px;
+}
+
+
+
+.btn-main {
+    background-color: var(--azul-marinho); /* Usa a cor que você já tem */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50px; /* Mantém o padrão de curvas do site */
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.btn-main:hover {
+    background-color: #153166; /* Um azul um pouco mais claro ao passar o mouse */
+    transform: translateY(-2px); /* Efeito de levante */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Estilo para a nova tag azul */
+.tag-embaixadores {
+    display: inline-block;
+    color: #0A1F44; /* Azul marinho padrão do seu Drive ER */
+    font-weight: 800; /* Deixa bem grosso/destacado */
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    /* Opcional: uma linha fina embaixo para dar um charme */
+    border-bottom: 2px solid #0A1F44;
+    padding-bottom: 2px;
+}
+
+@media (max-width: 768px) {
+    /* Faz o texto e a imagem ficarem um embaixo do outro */
+    .container-historia, 
+    .container-historiao {
+        display: flex !important;
+        flex-direction: column !important; /* Força o empilhamento vertical */
+        text-align: center;
+        gap: 20px;
+        direction: ltr !important; /* Remove a inversão no mobile */
+    }
+
+    /* Ajusta o tamanho das imagens para não sumirem */
+    .historia-imagem img, 
+    .historiao-imagem img {
+        width: 100%;
+        max-width: 300px; /* Tamanho bom para celular */
+        margin: 0 auto;
+        box-shadow: 10px 10px 0px var(--azul-marinho); /* Sombra menor no mobile */
+    }
+
+    /* Ajusta os títulos que estão grandes demais */
+    .historia-texto h2, 
+    .historiao-texto h2 {
+        font-size: 1.8rem;
+    }
+}
+
+
+@media (max-width: 768px) {
+    
+
+    
+
+    /* Centraliza os botões no celular */
+    .hero-btns {
+        justify-content: center;
+    }
+}
+
+

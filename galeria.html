@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive ER | PIB Avaré</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="galeria-body">
+
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="./imagens/images__1_-removebg-preview.png" alt="Logo ER" class="logo-img">
+            <div class="logo-text">Drive ER <span class="subtext">PIB Avaré</span></div>
+        </div>
+        <nav>
+            <a href="index.html" style="text-decoration: none; color: var(--azul-marinho); font-weight: bold; margin-right: 20px;">Sair</a>
+            <button id="btnUpload" class="btn-main">Anexar Mídia</button>
+            <input type="file" id="inputFile" accept="image/*,video/*" multiple style="display:none;">
+        </nav>
+    </header>
+
+    <section class="hero" style="background: var(--azul-marinho); color: white; padding: 40px 20px; text-align: center; border-bottom: 5px solid var(--dourado);">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; font-weight: 800;">REPOSITÓRIO DE MÍDIAS</h1>
+            <p style="opacity: 0.9;">Armazenamento oficial para fotos e vídeos das atividades.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <h2 class="secao-titulo">Arquivos Recentes</h2>
+        <div class="grid-arquivos" id="gridArquivos">
+            </div>
+    </main>
+
+    <div id="toast" class="toast" style="display:none; position: fixed; bottom: 20px; right: 20px; background: var(--azul-marinho); color: white; padding: 15px; border-radius: 8px; z-index: 1000;"></div>
+
+    <script type="module" src="script.js"></script>
+
+    <div id="modalImagem" class="modal" onclick="fecharModal()">
+        <span class="fechar-modal">&times;</span>
+        <img class="modal-conteudo" id="imgAmpliada" onclick="event.stopPropagation()">
+    </div>
+</body>
+</html>
